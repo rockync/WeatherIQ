@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-weather="clear" data-sky="day" data-outfit="layered" data-intensity="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>WeatherIQ</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div class="atmosphere" aria-hidden="true">
+      <div class="celestial sun"><span></span></div>
+      <div class="celestial moon"><span></span></div>
+      <div class="cloud cloud-one"><span></span><span></span><span></span></div>
+      <div class="cloud cloud-two"><span></span><span></span><span></span></div>
+      <div class="cloud cloud-three"><span></span><span></span><span></span></div>
+      <div class="fogline fogline-one"></div>
+      <div class="fogline fogline-two"></div>
+      <div class="bolt"></div>
+      <div class="weather-particles" id="particleLayer"></div>
+      <div class="ground-plane"></div>
+    </div>
+
+    <main class="app-shell">
+      <section class="control-panel" aria-label="Weather search">
+        <div class="brand-row">
+          <p class="brand-mark">WeatherIQ</p>
+          <p class="sky-pill" id="skyPill">Day mode</p>
+        </div>
+
+        <form class="search-card" id="weatherForm">
+          <fieldset class="mode-tabs" aria-label="Search type">
+            <label>
+              <input type="radio" name="mode" value="zip" checked>
+              <span>ZIP</span>
+            </label>
+            <label>
+              <input type="radio" name="mode" value="city">
+              <span>City</span>
+            </label>
+          </fieldset>
+
+          <div class="field-stack" data-panel="zip">
+            <label>
+              <span>Postal code</span>
+              <input
+                id="zipInput"
+                name="zip"
+                inputmode="numeric"
+                autocomplete="postal-code"
+                maxlength="6"
+                pattern="[0-9]{5,6}"
+                value="10001"
+              >
+            </label>
+          </div>
+
+          <div class="field-stack is-hidden" data-panel="city">
+            <label>
+              <span>City</span>
+              <input id="cityInput" name="city" autocomplete="address-level2" value="Paris">
+            </label>
+            <label>
+              <span>Country</span>
+              <input id="countryInput" name="country" autocomplete="country-name" value="France">
+            </label>
+          </div>
+
+          <fieldset class="unit-toggle" aria-label="Temperature unit">
+            <label>
+              <input type="radio" name="unit" value="fahrenheit" checked>
+              <span>F</span>
+            </label>
+            <label>
+              <input type="radio" name="unit" value="celsius">
+              <span>C</span>
+            </label>
+          </fieldset>
+
+          <button class="search-button" type="submit">
+            <span class="search-icon" aria-hidden="true"></span>
+            <span>Search</span>
+          </button>
+        </form>
+
+        <div class="choice-panel" id="locationChoices" hidden>
+          <p>Select location</p>
+          <div class="choice-list" id="choiceList"></div>
+        </div>
+
+        <p class="error-message" id="errorText" role="alert"></p>
+      </section>
+
+      <section class="forecast-panel" aria-live="polite">
+        <div class="forecast-header">
+          <div>
+            <p class="location" id="locationText">New York City, NY</p>
+            <h1 id="conditionText">Current weather</h1>
+          </div>
+          <p class="temperature" id="temperatureText">--</p>
+        </div>
+
+        <div class="time-strip">
+          <p id="updatedText">Ready</p>
+          <p id="timezoneText">Local time</p>
+        </div>
+
+        <div class="metric-grid">
+          <article>
+            <span>Feels</span>
+            <strong id="feelsText">--</strong>
+          </article>
+          <article>
+            <span>Humidity</span>
+            <strong id="humidityText">--</strong>
+          </article>
+          <article>
+            <span>Wind</span>
+            <strong id="windText">--</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="style-panel" aria-label="Weather-aware outfit">
+        <div class="person-image" id="personImage" role="img" aria-label="Human dressed for the weather">
+          <div class="umbrella"></div>
+          <div class="person">
+            <span class="hat"></span>
+            <span class="head"></span>
+            <span class="hair"></span>
+            <span class="neck"></span>
+            <span class="torso"></span>
+            <span class="coat"></span>
+            <span class="scarf"></span>
+            <span class="arm arm-left"></span>
+            <span class="arm arm-right"></span>
+            <span class="leg leg-left"></span>
+            <span class="leg leg-right"></span>
+            <span class="shoe shoe-left"></span>
+            <span class="shoe shoe-right"></span>
+          </div>
+        </div>
+
+        <div class="style-copy">
+          <p class="region" id="regionText">Region-aware outfit</p>
+          <h2 id="outfitTitle">Smart layered outfit</h2>
+          <ul id="outfitList">
+            <li>light jacket</li>
+            <li>comfortable layers</li>
+            <li>walking shoes</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

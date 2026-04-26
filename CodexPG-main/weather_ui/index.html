@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-weather="clear" data-intensity="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ZipCast</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <div class="weather-scene" aria-hidden="true">
+      <div class="horizon"></div>
+      <div class="sun">
+        <span></span>
+      </div>
+      <div class="moon"></div>
+      <div class="cloud cloud-a"><span></span><span></span><span></span></div>
+      <div class="cloud cloud-b"><span></span><span></span><span></span></div>
+      <div class="cloud cloud-c"><span></span><span></span><span></span></div>
+      <div class="fog fog-a"></div>
+      <div class="fog fog-b"></div>
+      <div class="fog fog-c"></div>
+      <div class="lightning"></div>
+      <div class="particle-layer" id="particleLayer"></div>
+    </div>
+
+    <main class="shell">
+      <section class="search-panel" aria-label="Weather search">
+        <div>
+          <p class="eyebrow">ZipCast</p>
+          <h1>Weather by ZIP</h1>
+        </div>
+
+        <form class="search-form" id="weatherForm">
+          <label class="zip-field">
+            <span>ZIP code</span>
+            <input
+              id="zipInput"
+              name="zip"
+              inputmode="numeric"
+              autocomplete="postal-code"
+              maxlength="5"
+              pattern="[0-9]{5}"
+              placeholder="10001"
+              value="10001"
+              required
+            >
+          </label>
+
+          <fieldset class="unit-toggle" aria-label="Temperature unit">
+            <label>
+              <input type="radio" name="unit" value="fahrenheit" checked>
+              <span>F</span>
+            </label>
+            <label>
+              <input type="radio" name="unit" value="celsius">
+              <span>C</span>
+            </label>
+          </fieldset>
+
+          <button class="search-button" type="submit">
+            <span class="button-icon" aria-hidden="true"></span>
+            <span>Search</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="weather-board" aria-live="polite">
+        <div class="primary-readout">
+          <div>
+            <p class="location" id="locationName">New York, NY</p>
+            <p class="condition" id="conditionText">Clear sky</p>
+          </div>
+          <p class="temperature" id="temperatureText">--</p>
+        </div>
+
+        <div class="status-row">
+          <p id="updatedText">Ready</p>
+          <p id="zipText">ZIP 10001</p>
+        </div>
+
+        <div class="metric-grid" aria-label="Current conditions">
+          <article class="metric">
+            <span>Feels like</span>
+            <strong id="feelsText">--</strong>
+          </article>
+          <article class="metric">
+            <span>Humidity</span>
+            <strong id="humidityText">--</strong>
+          </article>
+          <article class="metric">
+            <span>Wind</span>
+            <strong id="windText">--</strong>
+          </article>
+        </div>
+
+        <p class="error-message" id="errorText" role="alert"></p>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
