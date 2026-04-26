@@ -452,7 +452,7 @@ class WeatherIQHandler(BaseHTTPRequestHandler):
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run the WeatherIQ web app.")
     parser.add_argument("--host", default="127.0.0.1", help="Host interface to bind.")
-    parser.add_argument("--port", type=int, default=8001, help="Port to listen on.")
+    parser.add_argument("--port", type=int, default=8002, help="Port to listen on.")
     return parser.parse_args()
 
 
